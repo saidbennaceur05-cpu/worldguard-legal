@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WorldGuard AI Terms of Service.">
+    <title>Terms of Service — WorldGuard AI</title>
+    <link rel="stylesheet" href="../legal.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="WorldGuard AI legal home">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>WORLDGUARD <span class="brand-light">AI</span></span>
+      </a>
+      <nav aria-label="Legal pages">
+        <a href="../privacy/">Privacy</a>
+        <a href="./" aria-current="page">Terms</a>
+      </nav>
+    </header>
+
+    <main class="document-main">
+      <header class="document-heading">
+        <p class="eyebrow">WORLDGUARD AI · LEGAL</p>
+        <h1>Terms of Service</h1>
+        <p class="lead">Terms for installing and using WorldGuard AI with Atlassian Jira Cloud.</p>
+        <p class="updated"><strong>Last updated:</strong> 7 December 2026</p>
+      </header>
+
+      <p class="notice"><strong>Important:</strong> WorldGuard provides risk intelligence for informational purposes. It does not guarantee that a system is secure, that a vulnerability applies or does not apply, or that a recommendation is suitable for your environment. Independently verify important findings and make decisions using qualified judgment.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#acceptance">Acceptance and service</a></li>
+          <li><a href="#use">Permitted use and responsibilities</a></li>
+          <li><a href="#accounts">Atlassian accounts and permissions</a></li>
+          <li><a href="#intelligence">Intelligence and external providers</a></li>
+          <li><a href="#ai">AI and recommendations</a></li>
+          <li><a href="#availability">Accuracy and availability</a></li>
+          <li><a href="#rights">Intellectual property</a></li>
+          <li><a href="#termination">Suspension and termination</a></li>
+          <li><a href="#liability">Liability</a></li>
+          <li><a href="#changes">Changes and contact</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal-copy">
+        <section id="acceptance">
+          <h2>1. Acceptance of these terms</h2>
+          <p>These Terms of Service (“Terms”) apply to your access to and use of WorldGuard AI (“WorldGuard”, “the app”), published by Said Ben Naceur (“publisher”, “we”, “us”). By installing, configuring, or using the app, you agree to these Terms on behalf of yourself and, where applicable, the Atlassian organization or site for which you are authorized to act. If you do not agree, do not install or use the app.</p>
+          <p>Your use of Atlassian Jira, Forge, Teamwork Graph, or Rovo is also subject to the applicable Atlassian agreements and policies. Those terms govern the Atlassian services themselves.</p>
+        </section>
+
+        <section id="service">
+          <h2>2. Description of the service</h2>
+          <p>WorldGuard compares public supply-chain and operational intelligence with Jira project profiles and selected Jira work data. Features include risk scoring and evidence, delivery and configuration indicators, reports, technology checks, a Rovo agent, and optional publication of public threat information to Teamwork Graph.</p>
+          <p>WorldGuard may prepare proposals to create or update Jira work. A person must review and approve a proposal before the app applies the supported Jira changes. Simulations and “what if” views do not themselves make Jira changes.</p>
+        </section>
+
+        <section id="use">
+          <h2>3. Permitted use and user responsibilities</h2>
+          <p>You may use WorldGuard for lawful security, technology-risk and project-work purposes within Atlassian sites you are authorized to access. You must not:</p>
+          <ul>
+            <li>use the app to violate law, another person’s rights, Atlassian’s terms, or your organization’s policies;</li>
+            <li>attempt to bypass Jira permissions, interfere with the app or its infrastructure, or use it to access data you are not authorized to see;</li>
+            <li>submit credentials, secrets, or personal information that is not necessary for the feature; or</li>
+            <li>treat a generated score or recommendation as proof of exploitation, compromise, compliance, or safety.</li>
+          </ul>
+          <p>You are responsible for the accuracy and authorization of technology profiles, imported dependency manifests, calendar settings, notes, and analyst signals you enter. Importing a dependency file sends package names and versions to the relevant public vulnerability and lifecycle providers as described in the <a href="../privacy/">Privacy Policy</a>.</p>
+        </section>
+
+        <section id="accounts">
+          <h2>4. Atlassian accounts and permissions</h2>
+          <p>You must use WorldGuard through an Atlassian account and site that you are authorized to access. Interactive Jira reads are subject to Jira permissions, and certain configuration features require a project or Jira administrator. The scheduled collector and automated processing may run under the Forge app identity as described in the Privacy Policy.</p>
+          <p>Site administrators control installation, granted scopes, user access, project configuration, and the optional Teamwork Graph connection. Review permission prompts before approving them. When a proposal is approved, the resulting supported change is made using the approving user’s Jira authorization.</p>
+        </section>
+
+        <section id="intelligence">
+          <h2>5. Supply-chain intelligence and external providers</h2>
+          <p>WorldGuard relies on third-party public feeds and services, including CISA, GitHub, FIRST, NVD, Microsoft, public vendor status pages, OSV.dev, endoflife.date, the npm registry, Atlassian’s developer changelog, and Nager.Date / Nager Holidays. Those providers may change, delay, restrict, correct, or discontinue their data or APIs. Their information may be incomplete, stale, incorrectly classified, or unavailable, and their own terms and privacy policies apply.</p>
+          <p>Technology matching is based on the names, versions and context available to WorldGuard. A match can be a false positive or false negative. A lack of a finding does not establish that a component is safe or unaffected. WorldGuard is not a vulnerability scanner and does not inspect deployed infrastructure or verify that a fix has been installed.</p>
+          <p>When enabled by an organization administrator, the Teamwork Graph connector publishes public threat-event information to the workspace and may associate it with Jira issue keys. Administrators are responsible for deciding whether to enable that publication and for confirming how their Atlassian workspace handles the resulting graph objects.</p>
+        </section>
+
+        <section id="ai">
+          <h2>6. AI, automated analysis and recommendations</h2>
+          <p>The Rovo agent uses Atlassian’s Rovo platform. Its natural-language answers and action inputs/results may be generated or processed by Atlassian’s AI services under the applicable Atlassian terms and site settings. WorldGuard’s own risk scores and matching logic are application calculations; Rovo may summarize or explain their results but does not independently verify them.</p>
+          <p>Assessments, forecasts, simulations and recommendations are informational aids, not professional advice and not a substitute for independent technical, security, legal, compliance or business review. Verify source evidence and applicability in your own environment before acting. You remain responsible for decisions and for approving any Jira change.</p>
+        </section>
+
+        <section id="availability">
+          <h2>7. Accuracy, availability and changes</h2>
+          <p>The app and its results are provided on an “as available” basis. External API outages, rate limits, permission settings, Jira changes, data quality, time limits, and software defects can affect coverage or availability. WorldGuard may return partial results and may change, add, limit, or discontinue features. No particular uptime, feed coverage, detection rate, or response time is promised.</p>
+          <p>To the extent permitted by law, the publisher does not warrant that the app will be uninterrupted, error-free, or suitable for a particular purpose, or that every risk will be detected or correctly assessed. Nothing in these Terms removes a warranty or right that applicable law does not allow to be excluded.</p>
+        </section>
+
+        <section id="rights">
+          <h2>8. Intellectual property</h2>
+          <p>WorldGuard’s name, branding, software and original materials are protected by applicable intellectual-property laws to the extent rights are held by the publisher or their respective rights holders. These Terms do not transfer ownership to you. You receive permission to use the app through Atlassian for its intended purpose, subject to these Terms and Atlassian’s terms.</p>
+          <p>Third-party software, data, marks, and content remain subject to their respective owners’ rights and licenses. You and your organization retain responsibility for the Jira content and other materials you submit or maintain.</p>
+        </section>
+
+        <section id="termination">
+          <h2>9. Suspension and termination</h2>
+          <p>You or an authorized site administrator may stop using the app and may remove its installation through Atlassian’s controls. The publisher may suspend or discontinue the app, or restrict access where reasonably necessary to address misuse, a security or operational risk, a legal requirement, or a material breach of these Terms.</p>
+          <p>Stopping use or uninstalling the app does not by itself confirm deletion of data already stored in Jira, Forge storage, or Teamwork Graph. See the <a href="../privacy/">Privacy Policy</a> for current retention and deletion details. Sections that by their nature should continue, including intellectual-property, disclaimer and liability terms, survive termination.</p>
+        </section>
+
+        <section id="liability">
+          <h2>10. Limitation of liability</h2>
+          <p>To the maximum extent permitted by applicable law, the publisher will not be liable for indirect, incidental, special, consequential, exemplary or punitive loss, or for loss of profits, business, data, goodwill, or anticipated savings, arising from or related to use of or inability to use WorldGuard. This includes reliance on an incomplete or inaccurate assessment, a third-party feed, or an AI-generated explanation.</p>
+          <p>To the maximum extent permitted by law, the publisher’s total liability for claims arising from the app or these Terms is limited to direct loss that was reasonably foreseeable when the app was used. Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited, including any mandatory consumer rights or liability for intentional misconduct where applicable.</p>
+          <p>You are responsible for independently verifying material findings and maintaining appropriate backups and security processes for your Jira site.</p>
+        </section>
+
+        <section id="law">
+          <h2>11. Governing law</h2>
+          <p>These Terms are governed by the laws of Tunisia, without limiting any mandatory protections or rights that apply to you under the laws of your place of residence. Courts with jurisdiction in Tunisia may hear disputes, subject to any mandatory legal rules that require another forum.</p>
+        </section>
+
+        <section id="changes">
+          <h2>12. Changes to these Terms</h2>
+          <p>We may update these Terms to reflect changes to WorldGuard, Atlassian requirements, or applicable law. The “Last updated” date will change when an updated version is published. Continued use after an update takes effect means you accept the revised Terms, to the extent permitted by law.</p>
+        </section>
+
+        <section class="contact-card" id="contact">
+          <h2>13. Contact</h2>
+          <p><strong>Publisher:</strong> Said Ben Naceur</p>
+          <p><strong>Legal and service questions:</strong> <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a></p>
+        </section>
+      </div>
+
+      <nav class="page-nav" aria-label="Other legal pages">
+        <a href="../privacy/">← Privacy Policy</a>
+        <a href="../">Legal home →</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Said Ben Naceur · WorldGuard AI</span>
+      <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a>
+    </footer>
+  </body>
+</html>

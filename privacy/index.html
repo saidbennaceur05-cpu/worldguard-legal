@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WorldGuard AI Privacy Policy: information processed, storage, retention, and privacy requests.">
+    <title>Privacy Policy — WorldGuard AI</title>
+    <link rel="stylesheet" href="../legal.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="WorldGuard AI legal home">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>WORLDGUARD <span class="brand-light">AI</span></span>
+      </a>
+      <nav aria-label="Legal pages">
+        <a href="./" aria-current="page">Privacy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </header>
+
+    <main class="document-main">
+      <header class="document-heading">
+        <p class="eyebrow">WORLDGUARD AI · LEGAL</p>
+        <h1>Privacy Policy</h1>
+        <p class="lead">How WorldGuard AI accesses and handles information when installed in an Atlassian Jira Cloud site.</p>
+        <p class="updated"><strong>Last updated:</strong> 7 December 2026</p>
+      </header>
+
+      <p class="notice"><strong>In brief:</strong> WorldGuard reads Jira project and issue information to explain supply-chain and delivery risks. It stores some Jira-derived settings and records in Forge app storage, including Atlassian account IDs for actions and approvals. It does not request user email-address fields. Jira content is not intentionally sent to the listed vulnerability and status-data providers.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#about">Who we are and what WorldGuard does</a></li>
+          <li><a href="#information">Information processed</a></li>
+          <li><a href="#jira">Jira and Teamwork Graph</a></li>
+          <li><a href="#personal-data">Personal information</a></li>
+          <li><a href="#providers">External providers and sharing</a></li>
+          <li><a href="#ai">Rovo and automated analysis</a></li>
+          <li><a href="#retention">Storage and retention</a></li>
+          <li><a href="#deletion">Deletion and privacy requests</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#changes">Changes and contact</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal-copy">
+        <section id="about">
+          <h2>1. Who we are and what WorldGuard does</h2>
+          <p>WorldGuard AI is a Forge app for Jira Cloud published by <strong>Said Ben Naceur</strong> (“the publisher”, “we”, “us”). It compares public vulnerability, service-status, lifecycle, dependency and platform information with technology profiles and work items in a Jira site. It provides explainable risk views and recommendations. Jira changes proposed by the app require a person to review and approve them.</p>
+          <p>This policy describes the app’s current implementation. It does not replace Atlassian’s privacy terms for Jira, Forge, Teamwork Graph, or Rovo, or the policies of external data providers.</p>
+        </section>
+
+        <section id="information">
+          <h2>2. Information processed</h2>
+          <p>The app processes information needed for its features, including:</p>
+          <ul>
+            <li><strong>Jira workspace and work data:</strong> project keys and names; issue keys, summaries, descriptions, labels, components, status, type, priority, due and update dates, fix versions, links between issues, sprint information, and selected change history. The data returned depends on the Jira API request, the feature used, and the permissions of the caller.</li>
+            <li><strong>Technology profiles:</strong> components, package names, ecosystems, versions, whether a project is marked internet-facing, and calendar country settings entered by a Jira administrator or project administrator. Users may paste or import a supported SBOM or dependency file; the parser keeps component name, version and ecosystem rather than storing the uploaded file as a file.</li>
+            <li><strong>App activity:</strong> proposal creation, approval and rejection; project profile and mitigation changes; collection and connector activity; dates, project/event references, short user-entered notes, and the acting user’s Atlassian account ID where available.</li>
+            <li><strong>Public intelligence:</strong> normalized vulnerability, advisory, incident, end-of-support, dependency-deprecation, platform-change and holiday records from the sources listed below.</li>
+            <li><strong>Technical operation data:</strong> collection status, source counts and error descriptions, app diagnostics, and Teamwork Graph connection identifiers and status. Forge may separately process platform, invocation, security and operational data under Atlassian’s own terms.</li>
+          </ul>
+          <p>The app does not request Jira user email-address fields. Issue text or manually entered notes can nevertheless contain personal information if a Jira user has put it there; avoid adding sensitive personal information to project profiles, notes, or analyst-created signals.</p>
+        </section>
+
+        <section id="jira">
+          <h2>3. Jira and Teamwork Graph data access</h2>
+          <p>Interactive Jira reads are made as the calling user so Jira permissions govern what that user can access. Project reads check Browse Projects access. Administrative actions require the relevant Jira or project administrator permission. The hourly collector and automated triage run without a signed-in user, using the Forge app identity for their scheduled work.</p>
+          <p>WorldGuard requests Jira project and issue information to build risk matches, delivery indicators, reports, and recommendations. Jira’s audit log is requested only for the administrator-only audit feature and is read live; WorldGuard’s code does not store the raw audit-log records. Issue history used for delivery analysis is processed to produce results for the current request.</p>
+          <p>With the Teamwork Graph connector, WorldGuard publishes public threat-event information as documents visible to the Atlassian workspace. A Jira administrator can optionally enable associations to matching Jira issue keys. This may disclose those issue keys in Teamwork Graph to workspace members who can access the connector’s documents. Project names, project risk scores, declared stacks and the app’s project exposure results are not included in the published documents by the connector mapper.</p>
+          <p>On a Teamwork Graph connection deletion, WorldGuard removes the connection from its own connection metadata and clears its sent-state record. The app code does not itself call a separate delete-objects API; any removal of already ingested graph objects depends on Atlassian’s connector lifecycle behavior.</p>
+        </section>
+
+        <section id="personal-data">
+          <h2>4. Personal information and user references</h2>
+          <p>WorldGuard stores Atlassian account IDs as references to users who make or approve certain changes. The account ID can appear in profile metadata, mitigation records, proposals, audit entries, and Security Memory. For example, proposal and audit records include who queued, approved or rejected an action. When a proposal is approved, the approving account ID may also be written into the Jira issue text created by that approval.</p>
+          <p>The app processes Jira assignee display names and change-history author display names in risk and delivery results. The Jira audit-log feature can process actor account IDs in its live results. These names and live audit actors are not deliberately added to the app’s long-term storage as raw Jira issue or audit-log records, although derived results may be shown to the authorized user or returned through a Rovo action.</p>
+          <p>WorldGuard does not request or maintain an email-address directory. An account ID is still personal data when it can be associated with an Atlassian user, so the app treats these stored references as personal information.</p>
+        </section>
+
+        <section id="providers">
+          <h2>5. External providers and data sharing</h2>
+          <p>To obtain public intelligence, the app makes server-side requests to the services declared in its Forge manifest. These currently include:</p>
+          <ul>
+            <li>CISA Known Exploited Vulnerabilities; GitHub Security Advisories; FIRST EPSS; NVD; and Microsoft Security Response Center.</li>
+            <li>Public status pages for GitHub, Cloudflare, Atlassian, Zoom, Datadog, PagerDuty, npm, Twilio, Docker and DigitalOcean.</li>
+            <li>OSV.dev, endoflife.date, the npm registry, the Atlassian developer changelog, and Nager.Date / Nager Holidays.</li>
+          </ul>
+          <p>Depending on configured technology profiles, requests can include package or product names and versions, ecosystem names, and CVE identifiers. Holiday requests include the configured country and year. Public feeds are retrieved without Jira issue descriptions, issue history, project names, account IDs, or user email addresses being intentionally included in those requests. Network providers will receive ordinary request metadata such as the Forge service’s network address, request time, and user-agent information. Their own privacy terms apply.</p>
+          <p>Optional server-side GitHub or NVD API credentials may be configured by the app operator to handle provider rate limits. The app reads such credentials only for requests to the corresponding provider. No specific optional credential is represented as configured by this policy.</p>
+          <p>We do not identify a separate analytics, advertising, or error-monitoring provider in the application code. Operational errors and status are logged through Forge facilities, which are operated by Atlassian. Atlassian’s platform terms govern its processing. WorldGuard does not itself call a separate external AI model API.</p>
+        </section>
+
+        <section id="ai">
+          <h2>6. Rovo and automated risk analysis</h2>
+          <p>WorldGuard includes an Atlassian Rovo agent and actions. When a person uses the agent, their prompt, action inputs, Jira context supplied by Atlassian, and WorldGuard action results are processed through Atlassian’s Rovo services. Atlassian’s terms, privacy notices, product configuration and applicable AI settings govern that platform processing. The app’s own code does not make direct requests to OpenAI, Anthropic, or another external model provider.</p>
+          <p>Risk scores, matching, forecasts, scenarios and recommendations are generated by WorldGuard’s rules and data, including heuristic matches and assumptions. They can be incomplete or incorrect and are not proof of compromise, a substitute for security review, or professional legal, financial or operational advice. A Rovo action can queue a proposal; a person must review and approve a Jira change.</p>
+        </section>
+
+        <section id="retention">
+          <h2>7. Storage and retention</h2>
+          <p>WorldGuard uses Atlassian Forge Key-Value Store for app data. Current code sets these expiry periods where noted:</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Data</th><th>Current code behavior</th></tr></thead>
+              <tbody>
+                <tr><td>Collected feed events</td><td>Normally 60 days; the event TTL can be changed by server configuration. Resolved records are written with a 2-day TTL. Manually entered analyst signals use 180 days.</td></tr>
+                <tr><td>Analysis snapshots</td><td>7 days.</td></tr>
+                <tr><td>Approval proposals</td><td>30 days. Related audit entries can remain for 365 days.</td></tr>
+                <tr><td>Audit entries</td><td>365 days, including the acting account ID when available and action details.</td></tr>
+                <tr><td>Trend points</td><td>120 days.</td></tr>
+                <tr><td>OSV vulnerability cache</td><td>21 days.</td></tr>
+                <tr><td>Security Memory</td><td>Default policy is 730 days; a Jira administrator can configure 30–1,825 days. Records older than the selected policy are excluded from the app’s displayed history. The configured storage TTL is applied when a memory record is written; background synchronization can rewrite some records, so the display cutoff is not a guarantee of physical deletion at that exact age.</td></tr>
+                <tr><td>Profiles, mitigations and metadata</td><td>No TTL is set in the current storage code. They remain until an implemented deletion action or other platform-level removal applies. The app does not offer a general “delete all stored data” control.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The app stores an analysis summary for a limited time rather than keeping a permanent copy of each Jira issue. However, profile updates, mitigations, metadata, optional graph connection state, and account IDs contained in those records can persist without a code-defined expiry. Data written into Jira itself follows the Jira site’s settings and Atlassian’s retention practices, not the app’s Forge KVS timers.</p>
+          <p>Display preferences are stored in the browser’s local storage on that device. They remain there until browser/site data is cleared or the preferences are replaced; the preference code does not store Jira issue data or account IDs.</p>
+        </section>
+
+        <section id="deletion">
+          <h2>8. Deletion and privacy requests</h2>
+          <p>The app allows an administrator to delete a manually created signal, and its code includes a one-time cleanup path for legacy demo data. It does not currently provide a general user-facing data export or deletion control, and its manifest has no app-specific uninstall handler that purges every stored record. Uninstalling WorldGuard should therefore not be treated as confirmation that all Forge, Jira, or Teamwork Graph data has been immediately erased.</p>
+          <p>To request access, correction, deletion, or information about app data, contact <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a>. Include the Jira site URL, the relevant project or record type, and enough detail to locate the request; do not email credentials or unnecessary issue contents. We may ask the site administrator to assist with identifying the site’s app data. Requests are handled subject to applicable law, technical limits, Atlassian platform controls, and records that must be retained for security or legal reasons. A request to remove data already written into Jira should also be handled through the Jira site’s normal controls.</p>
+          <p>For Teamwork Graph documents, ask the relevant Atlassian organization administrator to manage the connector. Because WorldGuard does not call an explicit delete-objects API on connection deletion, confirm object removal with Atlassian if it is required.</p>
+        </section>
+
+        <section id="security">
+          <h2>9. Security</h2>
+          <p>The app uses Forge platform APIs and storage. Interactive Jira requests run as the user; project access is checked through Jira permissions, and administrative features perform administrator checks. The app declares Jira work, audit-log, app-storage and Teamwork Graph scopes in its manifest, along with the external fetch destinations used for public data. Proposed Jira changes are held for human review and approval before application.</p>
+          <p>These are implementation details, not a certification or guarantee that any system is free of vulnerabilities. Atlassian’s platform security controls and service terms apply to its infrastructure. No independent certification or security audit is claimed here.</p>
+        </section>
+
+        <section id="changes">
+          <h2>10. Changes to this policy</h2>
+          <p>This policy may be updated when WorldGuard’s features, data handling, providers, or legal requirements change. The “Last updated” date will be revised when the published policy changes. Material changes should be reviewed before continuing to use the app.</p>
+        </section>
+
+        <section class="contact-card" id="contact">
+          <h2>11. Contact</h2>
+          <p><strong>Publisher:</strong> Said Ben Naceur</p>
+          <p><strong>Privacy and service contact:</strong> <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a></p>
+        </section>
+      </div>
+
+      <nav class="page-nav" aria-label="Other legal pages">
+        <a href="../">← Legal home</a>
+        <a href="../terms/">Terms of Service →</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Said Ben Naceur · WorldGuard AI</span>
+      <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a>
+    </footer>
+  </body>
+</html>
