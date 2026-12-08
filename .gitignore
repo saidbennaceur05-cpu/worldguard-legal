@@ -1,0 +1,31 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+!.npmrc.example
+credentials.json
+**/credentials.json
+secrets.json
+**/secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Dependencies and generated output
+node_modules/
+dist/
+_site/
+.jekyll-cache/
+coverage/
+
+# Local editor, log, and operating-system files
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+.DS_Store
+*.swp

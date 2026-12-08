@@ -24,7 +24,7 @@
         <p class="eyebrow">WORLDGUARD AI · LEGAL</p>
         <h1>Privacy Policy</h1>
         <p class="lead">How WorldGuard AI accesses and handles information when installed in an Atlassian Jira Cloud site.</p>
-        <p class="updated"><strong>Last updated:</strong> 7 December 2026</p>
+        <p class="updated"><strong>Last updated:</strong> 8 December 2026</p>
       </header>
 
       <p class="notice"><strong>In brief:</strong> WorldGuard reads Jira project and issue information to explain supply-chain and delivery risks. It stores some Jira-derived settings and records in Forge app storage, including Atlassian account IDs for actions and approvals. It does not request user email-address fields. Jira content is not intentionally sent to the listed vulnerability and status-data providers.</p>
@@ -85,7 +85,7 @@
           <p>To obtain public intelligence, the app makes server-side requests to the services declared in its Forge manifest. These currently include:</p>
           <ul>
             <li>CISA Known Exploited Vulnerabilities; GitHub Security Advisories; FIRST EPSS; NVD; and Microsoft Security Response Center.</li>
-            <li>Public status pages for GitHub, Cloudflare, Atlassian, Zoom, Datadog, PagerDuty, npm, Twilio, Docker and DigitalOcean.</li>
+            <li>Public status pages for GitHub, Cloudflare, Atlassian, Zoom, npm, Twilio and DigitalOcean.</li>
             <li>OSV.dev, endoflife.date, the npm registry, the Atlassian developer changelog, and Nager.Date / Nager Holidays.</li>
           </ul>
           <p>Depending on configured technology profiles, requests can include package or product names and versions, ecosystem names, and CVE identifiers. Holiday requests include the configured country and year. Public feeds are retrieved without Jira issue descriptions, issue history, project names, account IDs, or user email addresses being intentionally included in those requests. Network providers will receive ordinary request metadata such as the Forge service’s network address, request time, and user-agent information. Their own privacy terms apply.</p>
@@ -106,17 +106,21 @@
             <table class="data-table">
               <thead><tr><th>Data</th><th>Current code behavior</th></tr></thead>
               <tbody>
-                <tr><td>Collected feed events</td><td>Normally 60 days; the event TTL can be changed by server configuration. Resolved records are written with a 2-day TTL. Manually entered analyst signals use 180 days.</td></tr>
+                <tr><td>Collected feed events</td><td>Normally 60 days. The event TTL can be changed by server configuration, but Forge storage caps the effective TTL at 365 days. The configured TTL governs physical expiration through Forge storage.</td></tr>
+                <tr><td>Resolved records</td><td>Resolved feed records are written with a 2-day Forge storage TTL.</td></tr>
+                <tr><td>Manual analyst signals</td><td>180 days.</td></tr>
                 <tr><td>Analysis snapshots</td><td>7 days.</td></tr>
                 <tr><td>Approval proposals</td><td>30 days. Related audit entries can remain for 365 days.</td></tr>
                 <tr><td>Audit entries</td><td>365 days, including the acting account ID when available and action details.</td></tr>
                 <tr><td>Trend points</td><td>120 days.</td></tr>
                 <tr><td>OSV vulnerability cache</td><td>21 days.</td></tr>
-                <tr><td>Security Memory</td><td>Default policy is 730 days; a Jira administrator can configure 30–1,825 days. Records older than the selected policy are excluded from the app’s displayed history. The configured storage TTL is applied when a memory record is written; background synchronization can rewrite some records, so the display cutoff is not a guarantee of physical deletion at that exact age.</td></tr>
-                <tr><td>Profiles, mitigations and metadata</td><td>No TTL is set in the current storage code. They remain until an implemented deletion action or other platform-level removal applies. The app does not offer a general “delete all stored data” control.</td></tr>
+                <tr><td>Security Memory</td><td>Default retention is 365 days. A Jira administrator can configure 30 to 365 days. The maximum is 365 days. Records older than the selected period are excluded from the app’s displayed history. The selected period is applied as the Forge storage TTL when a memory record is written, so Forge storage governs physical expiration. Exclusion from display or background synchronization rewriting a record does not itself guarantee immediate physical deletion.</td></tr>
+                <tr><td>Profiles, mitigations and metadata</td><td>No TTL is set in the current storage code. These records remain until an implemented deletion action or other platform-level removal applies. The app does not offer a general “delete all stored data” control.</td></tr>
+                <tr><td>Browser display preferences</td><td>Stored in local browser storage on the device. They remain until browser or site data is cleared or a preference is replaced.</td></tr>
               </tbody>
             </table>
           </div>
+          <p><strong>Logical retention and physical deletion are separate.</strong> Logical retention controls whether the app shows a record in history or analysis views. Physical deletion is governed by Forge storage TTL for records with a configured TTL. A configured display cutoff or removal from a view should not be understood as immediate physical deletion. Records without a configured TTL are not automatically deleted by a retention timer.</p>
           <p>The app stores an analysis summary for a limited time rather than keeping a permanent copy of each Jira issue. However, profile updates, mitigations, metadata, optional graph connection state, and account IDs contained in those records can persist without a code-defined expiry. Data written into Jira itself follows the Jira site’s settings and Atlassian’s retention practices, not the app’s Forge KVS timers.</p>
           <p>Display preferences are stored in the browser’s local storage on that device. They remain there until browser/site data is cleared or the preferences are replaced; the preference code does not store Jira issue data or account IDs.</p>
         </section>
